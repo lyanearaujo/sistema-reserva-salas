@@ -1,6 +1,3 @@
--- 02. TRIGGERS
-
--- I. REGRAS DO NEGÓCIO
 CREATE OR REPLACE FUNCTION fn_validar_reserva()
 RETURNS TRIGGER AS $$
 DECLARE
@@ -12,23 +9,19 @@ DECLARE
 BEGIN
     IF NEW.status = 'ATIVA' THEN
 
-        -- A. impede reservas retroativas na criação
         IF TG_OP = 'INSERT' AND lower(NEW.periodo) < NOW() THEN
             RAISE EXCEPTION '[ERRO] Não é possível criar reservas para datas/horários no passado.';
         END IF;
 
-        -- B. antecedência mínima de 1 dia para reservas
         IF lower(NEW.periodo) < (NOW() + INTERVAL '1 day') THEN
             RAISE EXCEPTION '[ERRO] A antecedência mínima para reservas é de 1 dia.';
         END IF;
 
-        -- C. duração de reservas: mínima 2h e máxima 4h
         v_duracao := upper(NEW.periodo) - lower(NEW.periodo);
         IF v_duracao < INTERVAL '2 hours' OR v_duracao > INTERVAL '4 hours' THEN
             RAISE EXCEPTION '[ERRO] A reserva deve ter no mínimo 2 horas e no máximo 4 horas.';
         END IF;
 
-        -- D. limite de reservas ativas por tipo de usuário
         SELECT tipo INTO v_tipo_user
         FROM usuario
         WHERE id = NEW.usuario_id;
@@ -65,7 +58,6 @@ BEFORE INSERT OR UPDATE ON reserva
 FOR EACH ROW
 EXECUTE FUNCTION fn_validar_reserva();
 
--- II. AUDITORIA
 CREATE OR REPLACE FUNCTION fn_log_reserva()
 RETURNS TRIGGER AS $$
 BEGIN

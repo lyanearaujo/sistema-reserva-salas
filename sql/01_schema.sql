@@ -1,8 +1,5 @@
--- 01. ESTRUTURA DO BANCO DE DADOS
-
 DROP TABLE IF EXISTS usuario, sala, recurso, sala_recurso, reserva, log_reserva CASCADE;
 DROP TYPE IF EXISTS tipo_usuario, tipo_sala, status_reserva, tipo_reserva CASCADE;
-DROP DOMAIN IF EXISTS email_valido CASCADE;
 
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 
@@ -11,13 +8,11 @@ CREATE TYPE tipo_sala AS ENUM('PADRAO', 'LABORATORIO', 'AUDITORIO');
 CREATE TYPE status_reserva AS ENUM('ATIVA', 'CANCELADA', 'FINALIZADA');
 CREATE TYPE tipo_reserva AS ENUM('AULA', 'EVENTO', 'MONITORIA', 'OUTRO');
 
-CREATE DOMAIN email_valido AS VARCHAR(150) CHECK(VALUE ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$');
-
 CREATE TABLE usuario(
     id SERIAL PRIMARY KEY,
     matricula VARCHAR(20) UNIQUE NOT NULL,
     nome VARCHAR(120) NOT NULL,
-    email email_valido UNIQUE NOT NULL,
+    email VARCHAR(120) UNIQUE NOT NULL,
     tipo tipo_usuario NOT NULL
 );
 
@@ -49,12 +44,10 @@ CREATE TABLE reserva(
     tipo tipo_reserva NOT NULL,
     status status_reserva NOT NULL DEFAULT 'ATIVA',
 
-    -- A. checa se o período é válido
     CONSTRAINT periodo_valido CHECK(
         NOT isempty(periodo) AND lower(periodo) < upper(periodo)
     ),
 
-    -- B. impede sobreposição de reservas ativas na mesma sala
     CONSTRAINT sem_conflito EXCLUDE USING GIST(
         sala_id WITH =,
         periodo WITH &&

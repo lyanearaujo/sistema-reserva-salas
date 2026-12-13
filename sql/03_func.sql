@@ -1,6 +1,3 @@
--- 03. FUNCTIONS
-
--- I. inserção na tabela de reserva
 CREATE OR REPLACE FUNCTION criar_reserva(
     p_usuario_id INT,
     p_sala_id INT,
@@ -42,8 +39,6 @@ EXCEPTION
 END;
 $$ LANGUAGE plpgsql;
 
-
--- II. cancelamento de reserva pelo dono
 CREATE OR REPLACE FUNCTION cancelar_reserva(
     p_reserva_id INT,
     p_usuario_id INT
@@ -80,8 +75,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-
--- III. calcula percentual de ocupação mensal de uma sala
 CREATE OR REPLACE FUNCTION taxa_ocupacao_percentual(
     p_sala_id INT,
     p_mes INT,
@@ -109,7 +102,7 @@ BEGIN
     v_fim_mes := (v_inicio_mes + INTERVAL '1 month');
     v_dias_no_mes := EXTRACT(DAY FROM (v_fim_mes - INTERVAL '1 day'));
 
-    v_horas_dispo := v_dias_no_mes * 14.0; -- considerando 14h/dia de disponibilidade (08:00 às 22:00)
+    v_horas_dispo := v_dias_no_mes * 14.0;
 
     SELECT COALESCE(SUM(
         EXTRACT(EPOCH FROM (
@@ -127,7 +120,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- IV. atualiza a materialized view da ocupação mensal
 CREATE OR REPLACE FUNCTION atualizar_relatorio_ocupacao()
 RETURNS VOID
 SECURITY DEFINER

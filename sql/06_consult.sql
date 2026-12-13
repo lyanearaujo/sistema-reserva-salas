@@ -1,6 +1,3 @@
--- 06. CONSÚLTAS ANALÍTICAS
-
--- I. join + group by + having
 \echo '\n=== [1] SALAS MAIS DEMANDADAS (JOIN + GROUP BY + HAVING > 520) ==='
 SELECT
     s.codigo AS sala,
@@ -14,7 +11,6 @@ GROUP BY s.id, s.codigo, s.tipo
 HAVING COUNT(r.id) > 520
 ORDER BY total_reservas DESC;
 
--- II. subconsulta
 \echo '\n=== [2] USUÁRIOS ACIMA DA MÉDIA DE RESERVAS (SUBCONSULTA) ==='
 SELECT
     u.matricula,
@@ -30,7 +26,6 @@ HAVING COUNT(r.id) > (
 ORDER BY total_reservas DESC
 LIMIT 10;
 
--- III. cte / with
 \echo '\n=== [3] TAXA DE CANCELAMENTO POR TIPO DE ESPAÇO (CTE / WITH) ==='
 WITH resumo AS (
     SELECT
@@ -49,7 +44,6 @@ SELECT
 FROM resumo
 ORDER BY taxa_cancelamento_pct DESC;
 
--- IV. window function - rank
 \echo '\n=== [4] RANKING DE OCUPAÇÃO POR TIPO DE SALA (WINDOW FUNCTION) ==='
 SELECT
     s.tipo,
@@ -61,7 +55,6 @@ JOIN sala s ON s.id = r.sala_id
 WHERE r.status IN ('ATIVA', 'FINALIZADA')
 GROUP BY s.id, s.tipo, s.codigo;
 
--- V. multi-join
 \echo '\n=== [5] EQUIPAMENTOS E RESERVAS POR LABORATÓRIO (MULTI-JOIN SEM DUPLICAÇÃO) ==='
 SELECT
     s.codigo AS laboratorio,

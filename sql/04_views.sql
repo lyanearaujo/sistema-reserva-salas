@@ -1,6 +1,3 @@
--- 04. VIEW E MATERIALIZED VIEW
-
--- I. Lista as reservas de uma sala no dia
 CREATE OR REPLACE VIEW vw_agenda_dia AS
 SELECT
     r.id AS reserva_id,
@@ -21,7 +18,6 @@ JOIN usuario u ON r.usuario_id = u.id
 WHERE r.status = 'ATIVA'
 ORDER BY data_reserva, hora_inicio;
 
--- II. Lista as reservas por usuário
 CREATE OR REPLACE VIEW vw_reservas_usuario AS
 SELECT
     r.id AS reserva_id,
@@ -41,7 +37,6 @@ JOIN usuario u ON r.usuario_id = u.id
 JOIN sala s ON r.sala_id = s.id
 ORDER BY lower(r.periodo) DESC;
 
--- III. Relatório de ocupação mensal
 DROP MATERIALIZED VIEW IF EXISTS mv_ocupacao_mensal;
 
 CREATE MATERIALIZED VIEW mv_ocupacao_mensal AS
@@ -76,3 +71,13 @@ ORDER BY ano DESC, mes DESC, total_horas_ocupadas DESC;
 
 CREATE UNIQUE INDEX idx_mv_ocupacao_unica
 ON mv_ocupacao_mensal(sala_id, ano, mes);
+
+CREATE OR REPLACE VIEW vw_salas AS
+SELECT id, codigo, bloco, tipo, capacidade
+FROM sala
+ORDER BY codigo;
+
+CREATE OR REPLACE VIEW vw_usuarios AS
+SELECT id, matricula, nome, email, tipo
+FROM usuario
+ORDER BY nome;

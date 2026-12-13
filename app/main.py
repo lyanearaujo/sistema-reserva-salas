@@ -8,7 +8,6 @@ DB_CONFIG = {
     "password": "jungkook_lindo123",
 }
 
-# Cores ANSI leves para destaque visual no terminal
 RESET = "\033[0m"
 BOLD = "\033[1m"
 CYAN = "\033[96m"
@@ -17,20 +16,16 @@ RED = "\033[91m"
 YELLOW = "\033[93m"
 DIM = "\033[2m"
 
-
 def conectar():
     return psycopg.connect(**DB_CONFIG, autocommit=True)
 
-
 def limpar_tela():
     os.system("clear" if os.name == "posix" else "cls")
-
 
 def titulo(texto):
     print(f"\n{CYAN}{BOLD}┌{'─' * 58}┐{RESET}")
     print(f"{CYAN}{BOLD}│ {texto:<56} │{RESET}")
     print(f"{CYAN}{BOLD}└{'─' * 58}┘{RESET}")
-
 
 def mostrar_salas_compacto(cur):
     cur.execute("SELECT id, codigo, tipo, capacidade FROM vw_salas;")
@@ -50,7 +45,6 @@ def mostrar_salas_compacto(cur):
                 partes.append(f"{CYAN}[{s_id:>2}]{RESET} {cod:<6} {DIM}({abrev}/{cap:>2}){RESET}")
         print("   ".join(partes))
 
-
 def resolver_sala_id(cur, entrada):
     entrada = entrada.strip().upper()
     if entrada.isdigit():
@@ -60,7 +54,6 @@ def resolver_sala_id(cur, entrada):
     if not row:
         raise ValueError(f"Sala '{entrada}' não encontrada.")
     return row[0]
-
 
 def selecionar_usuario(cur):
     termo = input(f"\n{BOLD}Buscar usuário (matrícula ou nome):{RESET} ").strip()
@@ -89,7 +82,6 @@ def selecionar_usuario(cur):
         print(f"{u_id:>4} │ {mat:<12} │ {nome:<20} │ {tipo}")
 
     return int(input(f"\n{BOLD}ID do usuário:{RESET} ").strip())
-
 
 def listar_agenda_dia():
     titulo("AGENDA DIÁRIA POR SALA")
@@ -123,7 +115,6 @@ def listar_agenda_dia():
 
     except (ValueError, psycopg.Error) as e:
         print(f"\n{RED}[ERRO] {e}{RESET}")
-
 
 def criar_reserva():
     titulo("NOVA RESERVA")
@@ -163,7 +154,6 @@ def criar_reserva():
         print(f"\n{RED}{BOLD}{msg}{RESET}")
     except (ValueError, IndexError) as e:
         print(f"\n{RED}[ERRO] Entrada inválida: {e}{RESET}")
-
 
 def cancelar_reserva():
     titulo("CANCELAR RESERVA")
@@ -205,7 +195,6 @@ def cancelar_reserva():
     except ValueError:
         print(f"\n{RED}[ERRO] ID inválido.{RESET}")
 
-
 def relatorio_ocupacao_mensal():
     titulo("RELATÓRIO DE OCUPAÇÃO MENSAL")
     try:
@@ -237,7 +226,6 @@ def relatorio_ocupacao_mensal():
     except ValueError:
         print(f"\n{RED}[ERRO] Ano e mês devem ser números.{RESET}")
 
-
 def atualizar_mv():
     try:
         with conectar() as conn, conn.cursor() as cur:
@@ -245,7 +233,6 @@ def atualizar_mv():
         print(f"\n{GREEN}{BOLD}[SUCESSO] Materialized View atualizada!{RESET}")
     except psycopg.Error as e:
         print(f"\n{RED}[ERRO] {e}{RESET}")
-
 
 def menu():
     opcoes = {
@@ -276,7 +263,6 @@ def menu():
             limpar_tela()
         else:
             print(f"{RED}Opção inválida.{RESET}")
-
 
 if __name__ == "__main__":
     limpar_tela()
