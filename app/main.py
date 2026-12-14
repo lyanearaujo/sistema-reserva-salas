@@ -28,7 +28,7 @@ def titulo(texto):
     print(f"{CYAN}{BOLD}└{'─' * 58}┘{RESET}")
 
 def mostrar_salas_compacto(cur):
-    cur.execute("SELECT id, codigo, tipo, capacidade FROM vw_salas;")
+    cur.execute("SELECT id, codigo, tipo, capacidade FROM vw_salas ORDER BY id;")
     salas = cur.fetchall()
 
     print(f"\n{BOLD}Salas Disponíveis (ID | Código | Tipo | Cap.):{RESET}")

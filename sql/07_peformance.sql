@@ -7,7 +7,7 @@ ANALYZE reserva;
 EXPLAIN ANALYZE
 SELECT id, sala_id, periodo
 FROM reserva
-WHERE usuario_id = 15 AND status = 'FINALIZADA';
+WHERE usuario_id = 6 AND status = 'FINALIZADA';
 
 \echo '\nII. Busca por sobreposição de data'
 EXPLAIN ANALYZE
@@ -26,7 +26,7 @@ ANALYZE reserva;
 EXPLAIN ANALYZE
 SELECT id, sala_id, periodo
 FROM reserva
-WHERE usuario_id = 15 AND status = 'FINALIZADA';
+WHERE usuario_id = 6 AND status = 'FINALIZADA';
 
 \echo '\nII. Busca por sobreposição de data'
 EXPLAIN ANALYZE
